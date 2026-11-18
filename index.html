@@ -1,414 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coming Soon | W3ekly Studios</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="W3ekly_Play_TT — Minecraft developer.">
+  <link rel="icon" type="image/png" href="assets/profile-picture.png">
+  <title>W3ekly_Play_TT</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    @font-face {
+      font-family: Mojangles;
+      src: url("assets/Mojangles.woff2") format("woff2");
+      font-display: block;
     }
+
+    * { box-sizing: border-box; }
 
     body {
-      font-family: 'Press Start 2P', monospace;
-      background: #0a0f14;
-      color: #a8e6cf;
+      min-width: 320px;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      margin: 0;
+      background: #000;
+      color: #fff;
+      font-family: Mojangles, monospace;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .profile {
+      width: min(760px, calc(100% - 40px));
+      min-height: calc(100vh - 110px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 176px minmax(0, 1fr);
       align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-      image-rendering: pixelated;
+      gap: 44px;
+      padding: 36px 0;
     }
 
-    /* Subtle grid / lo-fi dev background */
-    body::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(30, 144, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(30, 144, 255, 0.03) 1px, transparent 1px);
-      background-size: 24px 24px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Soft glow orbs for atmosphere */
-    .glow {
-      position: absolute;
+    .avatar {
+      display: block;
+      width: 160px;
+      height: 160px;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.25;
-      z-index: 0;
-      pointer-events: none;
-    }
-    .glow-1 {
-      width: 400px;
-      height: 400px;
-      background: #1e90ff;
-      top: -100px;
-      left: -100px;
-    }
-    .glow-2 {
-      width: 350px;
-      height: 350px;
-      background: #00ff9f;
-      bottom: -80px;
-      right: -80px;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 2rem;
-      max-width: 900px;
-      width: 100%;
+      object-fit: cover;
+      animation: spin 14s linear infinite;
     }
 
     h1 {
-      font-size: clamp(1.4rem, 4vw, 2.2rem);
-      color: #7fffd4;
-      text-shadow: 0 0 12px rgba(0, 255, 159, 0.5), 2px 2px 0 #0a0f14;
-      margin-bottom: 0.8rem;
-      letter-spacing: 2px;
-    }
-
-    .subtitle {
-      font-size: clamp(0.55rem, 1.8vw, 0.75rem);
-      color: #5dade2;
-      margin-bottom: 2.5rem;
-      line-height: 1.8;
-      opacity: 0.9;
+      margin: 0 0 20px;
+      font-size: clamp(24px, 5vw, 36px);
+      font-weight: 400;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
     }
 
     .links {
       display: flex;
-      gap: 1.5rem;
-      justify-content: center;
       flex-wrap: wrap;
-      margin-bottom: 3rem;
+      gap: 9px;
     }
 
-    .link-btn {
+    .button {
       display: inline-flex;
+      min-height: 44px;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.75rem 1.2rem;
-      background: #111820;
-      border: 3px solid #1e90ff;
-      color: #a8e6cf;
-      text-decoration: none;
-      font-size: 0.55rem;
-      transition: all 0.15s steps(2);
-      box-shadow: 4px 4px 0 #0a0f14;
-    }
-
-    .link-btn:hover {
-      background: #1a2a3a;
-      border-color: #00ff9f;
-      color: #7fffd4;
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 #0a0f14;
-    }
-
-    .link-btn.modrinth {
-      border-color: #1bd96a;
-    }
-    .link-btn.modrinth:hover {
-      border-color: #7fffd4;
-    }
-
-    .link-btn.bbb {
-      border-color: #f1c40f;
-    }
-    .link-btn.bbb:hover {
-      border-color: #f39c12;
-    }
-
-    .link-btn.discord {
-      border-color: #5865F2;
-    }
-    .link-btn.discord:hover {
-      border-color: #7289da;
-      color: #c9d1ff;
-    }
-
-    /* Countdown */
-    .countdown-label {
-      font-size: 0.6rem;
-      color: #5dade2;
-      margin-bottom: 1rem;
-      letter-spacing: 1px;
-    }
-
-    .countdown {
-      display: flex;
       justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 2.5rem;
+      padding: 9px 18px;
+      border: 1px solid #555;
+      border-radius: 999px;
+      background: #000;
+      color: #fff;
+      font-size: 12px;
     }
 
-    .time-box {
-      background: #111820;
-      border: 3px solid #1e90ff;
-      padding: 0.9rem 1rem;
-      min-width: 80px;
-      box-shadow: 4px 4px 0 #0a0f14;
+    .button:hover, .button:focus-visible {
+      border-color: #fff;
+      outline: none;
     }
 
-    .time-value {
-      font-size: clamp(1.1rem, 3vw, 1.6rem);
-      color: #7fffd4;
-      text-shadow: 0 0 8px rgba(0, 255, 159, 0.4);
-    }
-
-    .time-label {
-      font-size: 0.45rem;
-      color: #5dade2;
-      margin-top: 0.4rem;
-      text-transform: uppercase;
-    }
-
-    /* Minecraft XP style progress bar */
-    .xp-section {
-      margin: 2rem auto 0;
-      max-width: 480px;
-      width: 90%;
-    }
-
-    .xp-label {
-      font-size: 0.5rem;
-      color: #a8e6cf;
-      margin-bottom: 0.5rem;
+    footer {
+      width: min(760px, calc(100% - 40px));
+      min-height: 84px;
+      margin: 0 auto;
+      padding: 18px 0;
+      border-top: 1px solid #292929;
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      color: #aaa;
+      font-size: 10px;
     }
 
-    .xp-bar-container {
-      height: 18px;
-      background: #1a1a1a;
-      border: 3px solid #555;
-      position: relative;
-      box-shadow: inset 0 0 0 2px #000, 3px 3px 0 #0a0f14;
-      image-rendering: pixelated;
-    }
+    .footer-name { color: #fff; }
+    .github-link { color: #aaa; }
+    .github-link:hover, .github-link:focus-visible { color: #fff; }
+    .legal { display: flex; flex-wrap: wrap; gap: 14px; }
+    details { position: relative; }
+    summary { cursor: pointer; }
+    summary:hover, summary:focus-visible { color: #fff; }
 
-    .xp-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(to bottom, #80ff20 0%, #40c020 40%, #208010 100%);
-      box-shadow: inset 0 2px 0 rgba(255,255,255,0.3), inset 0 -2px 0 rgba(0,0,0,0.3);
-      transition: width 0.4s steps(8);
-      position: relative;
-    }
-
-    /* XP bar shine / texture */
-    .xp-bar-fill::after {
-      content: '';
+    details p {
       position: absolute;
-      top: 2px;
-      left: 0;
+      z-index: 1;
       right: 0;
-      height: 4px;
-      background: rgba(255,255,255,0.25);
+      bottom: 22px;
+      width: min(310px, calc(100vw - 40px));
+      margin: 0;
+      padding: 12px;
+      border: 1px solid #444;
+      background: #000;
+      color: #ccc;
+      line-height: 1.7;
     }
 
-    .xp-level {
-      font-size: 0.55rem;
-      color: #80ff20;
-      margin-top: 0.6rem;
-      text-shadow: 0 0 6px rgba(128, 255, 32, 0.5);
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Footer credit */
-    .credit {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 10;
-      background: #111820;
-      border: 3px solid #f1c40f;
-      padding: 0.55rem 0.9rem;
-      font-size: 0.45rem;
-      color: #f1c40f;
-      box-shadow: 0 0 12px rgba(241, 196, 15, 0.35), 4px 4px 0 #0a0f14;
-      text-shadow: 0 0 4px rgba(241, 196, 15, 0.4);
-    }
-
-    .credit span {
-      color: #7fffd4;
-    }
-
-    /* AI assist credit bottom left */
-    .ai-credit {
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      z-index: 10;
-      font-size: 0.4rem;
-      color: #666;
-      letter-spacing: 0.5px;
-      opacity: 0.7;
-      filter: grayscale(100%);
-    }
-
-    /* Status */
-    .status {
-      margin-top: 1.5rem;
-      font-size: 0.5rem;
-      color: #5dade2;
-      opacity: 0.8;
-    }
-
-    .status .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background: #00ff9f;
-      border-radius: 1px;
-      margin-right: 6px;
-      animation: blink 1.2s steps(2) infinite;
-      vertical-align: middle;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0.3; }
-    }
-
-    @media (max-width: 500px) {
-      .time-box {
-        min-width: 65px;
-        padding: 0.7rem 0.6rem;
+    @media (max-width: 560px) {
+      .profile {
+        min-height: calc(100vh - 128px);
+        grid-template-columns: 1fr;
+        justify-items: center;
+        align-content: center;
+        gap: 20px;
+        text-align: center;
       }
-      .links {
-        flex-direction: column;
-        align-items: center;
-      }
+
+      .avatar { width: 136px; height: 136px; }
+      .links { justify-content: center; }
+      footer { justify-content: center; text-align: center; }
+      .legal { justify-content: center; }
+      details p { right: 50%; transform: translateX(50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .avatar { animation: none; }
     }
   </style>
 </head>
 <body>
-  <div class="glow glow-1"></div>
-  <div class="glow glow-2"></div>
+  <main class="profile">
+    <img class="avatar" src="assets/profile-picture.png" alt="W3ekly_Play_TT profile picture" width="160" height="160">
+    <section aria-label="Profile">
+      <h1>W3ekly_Play_TT</h1>
+      <nav class="links" aria-label="Profile links">
+        <a class="button" href="hire.html">Hire</a>
+        <a class="button" href="https://discord.gg/mRjHudvYH2" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a class="button" href="https://builtbybit.com/creators/w3ekly_play_tt.545619/" target="_blank" rel="noopener noreferrer">BuiltByBit</a>
+        <a class="button" href="https://modrinth.com/search?q=W3ekly_Play_TT" target="_blank" rel="noopener noreferrer">Modrinth</a>
+      </nav>
+    </section>
+  </main>
 
-  <div class="container">
-    <h1>COMING SOON</h1>
-    <p class="subtitle">W3eklyStudios • Minecraft Plugins & Discord Bots<br>Work In Progress </p>
-
-    <div class="links">
-      <a class="link-btn modrinth" href="https://modrinth.com/organization/w3eklystudios" target="_blank" rel="noopener">
-        [ Modrinth ]
-      </a>
-      <a class="link-btn bbb" href="https://builtbybit.com/creators/w3ekly_play_tt.545619/" target="_blank" rel="noopener">
-        [ BuiltByBit ]
-      </a>
-      <a class="link-btn discord" href="https://discord.gg/DDkz2Yk9QJ" target="_blank" rel="noopener">
-        [ Discord ]
-      </a>
-    </div>
-
-    <div class="countdown-label">RELEASE COUNTDOWN • SEPT 20 2026</div>
-    <div class="countdown" id="countdown">
-      <div class="time-box">
-        <div class="time-value" id="days">--</div>
-        <div class="time-label">Days</div>
-      </div>
-      <div class="time-box">
-        <div class="time-value" id="hours">--</div>
-        <div class="time-label">Hours</div>
-      </div>
-      <div class="time-box">
-        <div class="time-value" id="mins">--</div>
-        <div class="time-label">Mins</div>
-      </div>
-      <div class="time-box">
-        <div class="time-value" id="secs">--</div>
-        <div class="time-label">Secs</div>
-      </div>
-    </div>
-
-    <div class="xp-section">
-      <div class="xp-label">
-        <span>PROJECT XP</span>
-        <span id="xp-percent">0%</span>
-      </div>
-      <div class="xp-bar-container">
-        <div class="xp-bar-fill" id="xp-bar"></div>
-      </div>
-      <div class="xp-level">Level <span id="level">0</span> • Collecting more XP...</div>
-    </div>
-
-    <div class="status">
-      <span class="dot"></span> DEV STATUS: ONLINE • BUILDING
-    </div>
-  </div>
-
-  <div class="ai-credit">Assisted By AI</div>
-
-  <div class="credit">
-    made by <span>W3ekly_Play_TT</span>
-  </div>
-
-  <script>
-    // Target: September 20, 2026 00:00:00 local
-    const targetDate = new Date('2026-09-20T00:00:00').getTime();
-
-    // Approximate start for progress (e.g. from beginning of year or a fixed past date)
-    // Using a reasonable "project start" for visual XP progress — adjust if needed
-    const startDate = new Date('2026-01-01T00:00:00').getTime();
-    const totalDuration = targetDate - startDate;
-
-    function updateCountdown() {
-      const now = Date.now();
-      const distance = targetDate - now;
-
-      if (distance <= 0) {
-        document.getElementById('days').textContent = '00';
-        document.getElementById('hours').textContent = '00';
-        document.getElementById('mins').textContent = '00';
-        document.getElementById('secs').textContent = '00';
-        document.getElementById('xp-bar').style.width = '100%';
-        document.getElementById('xp-percent').textContent = '100%';
-        document.getElementById('level').textContent = 'MAX';
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const secs = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById('days').textContent = String(days).padStart(2, '0');
-      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('mins').textContent = String(mins).padStart(2, '0');
-      document.getElementById('secs').textContent = String(secs).padStart(2, '0');
-
-      // XP progress based on time elapsed toward target
-      const elapsed = now - startDate;
-      let progress = Math.min(100, Math.max(0, (elapsed / totalDuration) * 100));
-      // Smooth a bit and keep it interesting
-      progress = Math.floor(progress * 10) / 10;
-
-      document.getElementById('xp-bar').style.width = progress + '%';
-      document.getElementById('xp-percent').textContent = progress.toFixed(1) + '%';
-
-      // Fake level based on progress (Minecraft XP feel)
-      const level = Math.floor(progress / 5); // 0-20 levels roughly
-      document.getElementById('level').textContent = level;
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-  </script>
+  <footer>
+    <span class="footer-name">© 2026 W3ekly_Play_TT</span>
+    <a class="github-link" href="https://github.com/W3eklyPlayTT" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <nav class="legal" aria-label="Legal information">
+      <details>
+        <summary>Privacy</summary>
+        <p>This static profile page has no forms or analytics. Opening an external link takes you to that service, which may process data under its own privacy policy.</p>
+      </details>
+      <details>
+        <summary>Terms</summary>
+        <p>This page and its links are provided for general information. External services and content are governed by their own terms. Minecraft and the listed platforms belong to their respective owners.</p>
+      </details>
+      <details>
+        <summary>Acceptable Use</summary>
+        <p>Do not use this page or linked work for illegal, harmful, deceptive, or unauthorized activity. Respect applicable laws, other people’s rights, and each platform’s rules.</p>
+      </details>
+    </nav>
+  </footer>
 </body>
 </html>

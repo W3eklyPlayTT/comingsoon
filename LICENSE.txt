@@ -1,0 +1,29 @@
+W3eklyStudios Plugin License
+
+Unless a project page or a separate written agreement says otherwise, W3eklyStudios plugins are provided under a proprietary, all-rights-reserved license.
+
+What you may do
+
+- Download the plugin from an official W3eklyStudios distribution page.
+- Install and use it on your own Minecraft server, subject to the applicable platform rules.
+
+What you may not do
+
+Without prior written permission from W3eklyStudios, you may not:
+
+- Sell, rent, sublicense, or otherwise commercially redistribute the plugin or a copy of it.
+- Reupload or distribute the plugin outside its official distribution channels.
+- Remove or alter ownership notices, rebrand the plugin, or claim that you created or own it.
+- Distribute modified versions of the plugin.
+
+Ownership and enforcement
+
+The plugin and its original code, name, and included materials remain the property of their respective rights holders. Unauthorized use may result in a takedown request or other action available under applicable law.
+
+This license does not transfer ownership or grant rights that are not expressly stated above. Third-party components remain subject to their own licenses.
+
+Questions or permission requests?
+
+Contact W3eklyStudios through the official project page before redistributing, modifying, or using a plugin in a way not listed here.
+
+Copyright © W3eklyStudios. All rights reserved.

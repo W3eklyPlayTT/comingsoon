@@ -3,31 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="License terms for W3eklyStudios plugins.">
-  <title>W3eklyStudios Plugin License</title>
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="W3eklyStudios plugin license terms.">
+  <link rel="icon" type="image/png" href="assets/profile-picture.png">
+  <title>Plugin License — W3eklyStudios</title>
   <style>
-    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0b1020; color: #edf2ff; }
+    @font-face {
+      font-family: Mojangles;
+      src: url("assets/Mojangles.woff2") format("woff2");
+      font-display: block;
+    }
+
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem 1rem; }
-    main { width: min(100%, 760px); padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid #293653; border-radius: 20px; background: #121a2d; box-shadow: 0 20px 70px #0007; text-align: center; }
-    .logo { display: block; width: min(180px, 45vw); height: auto; margin: 0 auto 1.5rem; filter: drop-shadow(0 0 22px #62d8e866); animation: hover 3s ease-in-out infinite; }
-    @keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    @media (prefers-reduced-motion: reduce) { .logo { animation: none; } }
-    .eyebrow { color: #62d8e8; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
-    h1 { margin: .6rem 0 1rem; line-height: 1.1; font-size: clamp(2rem, 7vw, 3.5rem); }
-    h2 { margin-top: 2rem; font-size: 1.2rem; color: #91e8f1; }
-    p, li { color: #cbd5e8; line-height: 1.7; }
-    ul { padding-left: 1.4rem; text-align: left; }
-    .notice { margin-top: 2rem; padding: 1rem 1.2rem; border-left: 4px solid #62d8e8; background: #19243a; border-radius: 8px; }
-    footer { border-top: 1px solid #293653; margin-top: 2rem; padding-top: 1rem; color: #91a0bb; font-size: .9rem; }
-    a { color: #91e8f1; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: #000;
+      color: #fff;
+      font-family: Mojangles, monospace;
+      line-height: 1.7;
+    }
+
+    main { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 40px 0; }
+    a { color: #fff; }
+    h1, h2 { font-weight: 400; }
+    h1 { margin: 0 0 18px; font-size: clamp(24px, 5vw, 34px); }
+    h2 { margin: 28px 0 8px; font-size: 19px; }
+    p, li { color: #ccc; }
+    ul { padding-left: 22px; }
+    .button { display: inline-flex; min-height: 44px; align-items: center; padding: 9px 18px; border: 1px solid #555; border-radius: 999px; text-decoration: none; }
+    .button:hover, .button:focus-visible { border-color: #fff; outline: none; }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #292929; color: #aaa; font-size: 11px; }
   </style>
 </head>
 <body>
   <main>
-    <img class="logo" src="https://i.ibb.co/nM93mTdC/WS.png" alt="W3eklyStudios logo">
-    <p class="eyebrow">W3eklyStudios</p>
-    <h1>Plugin License</h1>
+    <a href="index.html">← Back to profile</a>
+    <h1>W3eklyStudios Plugin License</h1>
     <p>Unless a project page or a separate written agreement says otherwise, W3eklyStudios plugins are provided under a proprietary, all-rights-reserved license.</p>
 
     <h2>What you may do</h2>
@@ -49,10 +62,9 @@
     <p>The plugin and its original code, name, and included materials remain the property of their respective rights holders. Unauthorized use may result in a takedown request or other action available under applicable law.</p>
     <p>This license does not transfer ownership or grant rights that are not expressly stated above. Third-party components remain subject to their own licenses.</p>
 
-    <div class="notice">
-      <strong>Questions or permission requests?</strong>
-      <p>Contact W3eklyStudios through the official project page before redistributing, modifying, or using a plugin in a way not listed here.</p>
-    </div>
+    <h2>Questions or permission requests?</h2>
+    <p>Contact W3eklyStudios through the official project page before redistributing, modifying, or using a plugin in a way not listed here.</p>
+    <a class="button" href="LICENSE.txt" download>Download LICENSE.txt</a>
 
     <footer>© W3eklyStudios. All rights reserved.</footer>
   </main>
